@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  postgres-champ:
+    image: postgres:17.4
+    container_name: postgres-champ
+    environment:
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "championshippa55w0rd"
+      POSTGRES_DB: "championship"
+    ports:
+      - "5432:5432"
+    networks:
+      - postgres-champ-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready", "-q", "-d", "church", "-U", "postgres" ]
+      interval: 30s
+      timeout: 60s
+      retries: 5
+      start_period: 10s
+
+networks:
+  postgres-champ-network:
+    name: postgres-champ-network
+    driver: bridge
